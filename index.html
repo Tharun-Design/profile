@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tharun Kumar Srinivasan | ML & Data Science</title>
+  <meta name="description" content="Portfolio of Tharun Kumar Srinivasan — AI & Data Science student specializing in Python, ML, CV, and cloud with projects like DVARPAL and DWLR Anomaly Detection."/>
+  
+  <!-- Tailwind CSS CDN for utility-first styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome CDN for icons (e.g., social media, skills) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind configuration to extend theme with custom colors and fonts -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            // New primary and secondary colors for the light theme
+            primary: '#fdf0d5',
+            secondary: '#003049',
+            'accent-dark': '#003049',
+            'light-text': '#fdf0d5', // Light text for contrast on dark elements
+            'muted-text': '#4b5563', // Muted text for paragraphs on light background
+          },
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom CSS for specific styling that Tailwind doesn't handle easily -->
+  <style>
+    /* Importing Google Font for 'Inter' */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    /* Base styles for the body with the new background color and font */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdf0d5;
+      color: #003049; /* Main text color for light sections */
+    }
+    
+    /* Custom styles for text, hover effects, and skill bars */
+    .gradient-text-light { color: #fdf0d5; }
+    .gradient-text-dark { color: #003049; }
+    .card-hover{ transition: all .3s ease; }
+    .card-hover:hover{ transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 48, 73, .2);}
+    .nav-link{ position:relative; color: #fdf0d5;}
+    /* Underline animation for navigation links */
+    .nav-link::after{content:''; position:absolute; width:0; height:2px; bottom:-2px; left:0; background-color: #fdf0d5; transition:width .3s;}
+    .nav-link:hover::after,.active::after{ width:100%;}
+    .skill-bar-light{ height:8px; border-radius:4px; background:#e0e0e0;}
+    .skill-progress-light{ height:100%; border-radius:4px; background-color:#003049; transition:width 1s ease-in-out;}
+    .project-card{ background:#003049; box-shadow:5px 5px 15px rgba(0,0,0,.1), -5px -5px 15px rgba(75,85,99,.1);}
+    .contact-input-dark{ background:transparent; border:1px solid #fdf0d5; transition:all .3s ease; color: #fdf0d5;}
+    .contact-input-dark:focus{ border-color:#fdf0d5; box-shadow:0 0 0 2px rgba(253,240,213,.2);}
+    .btn-primary{ background-color:#003049; transition:all .3s ease; color: white;}
+    .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 5px 15px rgba(0,48,73,.3);}
+    .btn-secondary { background-color: #fdf0d5; transition:all .3s ease; color: #003049; }
+    .btn-secondary:hover { transform: translateY(-2px); box-shadow:0 5px 15px rgba(253,240,213,.3);}
+    /* Updated social icon styles to allow brand colors */
+    .social-icon{ transition: all .3s ease; border: 1px solid transparent; }
+    .social-icon:hover{ transform:translateY(-3px); border: 1px solid #003049; box-shadow: 0 5px 15px rgba(0,48,73,.3); }
+    
+    /* Keyframe animation for the floating profile image */
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .floating{ animation: float 3s ease-in-out infinite; }
+    
+    /* Timeline styles for the About section */
+    .timeline-circle {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1rem;
+      height: 1rem;
+      background-color: #fdf0d5;
+      border-radius: 50%;
+      border: 3px solid #003049;
+      z-index: 10;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-circle {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Styles for alternating section backgrounds and text colors */
+    .section-dark {
+      background-color: #003049;
+      color: #fdf0d5;
+    }
+
+    .section-light {
+      background-color: #fdf0d5;
+      color: #003049;
+    }
+  </style>
+</head>
+<body class="text-secondary">
+  <!-- 
+    NAV SECTION
+    This is the fixed navigation bar at the top of the page.
+    It contains the logo, main navigation links, and a hamburger menu for mobile.
+  -->
+  <nav class="fixed w-full bg-[#003049]/80 backdrop-blur-sm z-50 shadow-lg">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex justify-between items-center">
+        <!-- Main logo/name link -->
+        <a href="#home" class="text-2xl font-bold text-primary">Tharun Kumar Srinivasan</a>
+        
+        <!-- Mobile menu toggle button (hidden on desktop) -->
+        <div class="md:hidden">
+          <button id="menu-toggle" class="text-primary hover:text-primary focus:outline-none">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+        
+        <!-- Desktop navigation links (hidden on mobile) -->
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile menu content that toggles visibility -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#003049]/95">
+      <div class="px-6 pb-4 space-y-2">
+        <a href="#home" class="block nav-link">Home</a>
+        <a href="#about" class="block nav-link">About</a>
+        <a href="#skills" class="block nav-link">Skills</a>
+        <a href="#projects" class="block nav-link">Projects</a>
+        <a href="#contact" class="block nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 
+    HOME SECTION
+    This is the main hero section of the portfolio.
+    It includes the profile photo, an introduction, and social links.
+  -->
+  <section id="home" class="pt-28 md:pt-36 pb-16 section-light">
+    <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div>
+        <!-- Heading with your name and title -->
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">Welcome <span class="gradient-text-dark">to my Profile</span></h1>
+        <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-muted-text">Machine Learning & Data Science</h2>
+        <p class="text-lg mb-8 text-muted-text max-w-xl">
+          AI doesn’t replace humans, it amplifies human potential.
+        </p>
+        
+        <!-- Call-to-action buttons -->
+        <div class="flex space-x-4">
+          <a href="#contact" class="px-6 py-3 rounded-full btn-primary font-medium">Hire Me</a>
+          <a href="#projects" class="px-6 py-3 rounded-full border border-secondary text-secondary font-medium hover:bg-secondary/10 transition">View Work</a>
+        </div>
+        
+        <!-- Social media links with updated brand colors -->
+        <div class="flex mt-8 space-x-4">
+          <a href="https://github.com/Tharun-Design" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full text-[#333333]" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/tharunkumarsrini/" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full text-[#0A66C2]" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- Profile image with a floating animation -->
+      <div class="flex justify-center">
+        <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+          <div class="absolute inset-0 rounded-full bg-gradient-to-br from-secondary to-accent-dark blur-xl opacity-20"></div>
+          <img src="profile.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x400/c9ada7/0f172a?text=Profile';" alt="Tharun profile photo" class="relative w-full h-full object-cover rounded-full border-4 border-[#003049] floating">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    ABOUT SECTION
+    This section provides personal information, education, and a timeline of your experience.
+  -->
+  <section id="about" class="py-20 section-dark">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text-light">Me</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-primary to-primary mx-auto"></div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center">
+        <!-- About me image -->
+        <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+          <div class="relative w-64 h-64">
+            <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-secondary to-accent-dark blur-xl opacity-20"></div>
+            <img src="about.jpg" onerror="this.onerror=null;this.src='https://placehold.co/400x400/403d39/f2e9e4?text=About';" alt="About Tharun" class="relative w-full h-full object-cover rounded-2xl border-4 border-[#fdf0d5]">
+          </div>
+        </div>
+
+        <div class="md:w-2/3 md:pl-12">
+          <!-- Introduction text -->
+          <h3 class="text-2xl font-bold mb-6">About me</h3>
+          <p class="text-light-text mb-6">
+            I am an aspiring AI & Data Science professional with strong skills in Python, Machine Learning, Data Analysis, and Cloud technologies. Passionate about solving real-world problems through AI, I have hands-on experience in projects involving time series forecasting, anomaly detection, and intelligent data pipelines. With a growth mindset and eagerness to learn, I am committed to contributing innovative solutions as an intern and building a long-term career in AI/ML.
+          </p>
+
+          <!-- Key personal and educational details -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div>
+              <h4 class="font-semibold mb-2">Name: <span class="text-primary">Tharun Kumar Srinivasan</span></h4>
+              <h4 class="font-semibold mb-2">Email: <span class="text-primary">tharunkumarstk764@gmail.com</span></h4>
+              <h4 class="font-semibold mb-2">Phone: <span class="text-primary">+91 6380095753</span></h4>
+            </div>
+            <div>
+              <h4 class="font-semibold mb-2">Education: <span class="text-primary">B.Tech/AI & DS (2022-2026)</span></h4>
+              <h4 class="font-semibold mb-2">CGPA: <span class="text-primary">9.00</span></h4>
+              <h4 class="font-semibold mb-2">Location: <span class="text-primary">Coimbatore, Tamil Nadu, India</span></h4>
+            </div>
+          </div>
+
+          <!-- Buttons to download CV and contact -->
+          <div class="flex space-x-4">
+            <a href="https://github.com/Tharun-Design/Resume" class="px-6 py-3 rounded-full btn-secondary font-medium">Download CV</a>
+            <a href="#contact" class="px-6 py-3 rounded-full border border-primary text-primary font-medium hover:bg-primary/10 transition">Contact Me</a>
+          </div>
+
+          <!-- Experience Timeline -->
+          <div class="mt-14">
+            <h3 class="text-2xl font-bold mb-8 text-center">My <span class="gradient-text-light">Experience</span></h3>
+            <div class="relative max-w-3xl mx-auto">
+              <!-- Vertical line for the timeline -->
+              <div class="absolute left-1/2 h-full w-0.5 bg-gray-400 transform -translate-x-1/2"></div>
+              <!-- Timeline Item 1 -->
+              <div class="mb-8 flex justify-between items-center w-full timeline-item">
+                <div class="timeline-circle absolute top-1/4 -translate-y-3/4"></div>
+                <div class="order-1 w-5/12 px-4 py-4 bg-[#fdf0d5] rounded-lg shadow-lg text-secondary">
+                  <h4 class="text-lg font-bold mb-2">AI & Data Analytics Intern</h4>
+                  <p class="text-sm text-muted-text mb-2">AICTE (Online) - 2025</p>
+                  <p class="text-secondary"> 
+                        I gained hands-on experience with the ML algorithm
+                        Random Forest to create a supply chain emission
+                        prediction model</p>
+                </div>
+                <div class="order-1 w-5/12"></div>
+              </div>
+              <!-- Timeline Item 2 -->
+               
+              <div class="mb-8 flex justify-between items-center w-full timeline-item">
+                <div class="order-1 w-5/12"></div>
+                <div class="timeline-circle absolute top-1/2 -translate-y-1/"></div>
+                <div class="order-1 w-5/12 px-4 py-4 bg-[#fdf0d5] rounded-lg shadow-lg text-secondary">
+                  <h4 class="text-lg font-bold mb-2">Cloud Computing Intern</h4>
+                  <p class="text-sm text-muted-text mb-2">SkillMaven • 15 Jan 2025 – 15 Feb 2025</p>
+                  <p class="text-secondary">Created “Train & Deployment of CNN model in AWS” and explored core cloud services.</p>
+                </div>
+              </div>
+
+              <!-- Timeline Item 3 -->
+              <div class="mb-8 flex justify-between items-center w-full timeline-item">
+                <div class="timeline-circle absolute top-3/4 -translate-y-1/4"></div>
+                <div class="order-1 w-5/12 px-4 py-4 bg-[#fdf0d5] rounded-lg shadow-lg text-secondary">
+                  <h4 class="text-lg font-bold mb-2">Intern Trainee</h4>
+                  <p class="text-sm text-muted-text mb-2">Piana IT Solution Pvt Ltd (Online) • 6 months, 2024</p>
+                  <p class="text-secondary">Learned HTML, CSS, and AI Web Scraping fundamentals.</p>
+                </div>
+                <div class="order-1 w-5/12"></div>
+              </div>
+            </div>
+          </div>
+          <!-- /Experience -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    SKILLS SECTION
+    This section highlights technical and professional skills using progress bars and a grid of icons.
+  -->
+  <section id="skills" class="py-20 section-light">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text-dark">Skills</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-secondary to-accent-dark mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Technical Skills -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Technical Skills</h3>
+          <div class="space-y-6">
+            <!-- Python skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Python</span><span>90%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:90%"></div></div>
+            </div>
+            <!-- Data Science skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Data Science</span><span>85%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:85%"></div></div>
+            </div>
+            <!-- Machine Learning skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Machine Learning</span><span>85%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:85%"></div></div>
+            </div>
+            <!-- SQL skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">SQL</span><span>80%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:80%"></div></div>
+            </div>
+            <!-- R skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">R</span><span>70%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:70%"></div></div>
+            </div>
+            <!-- Text list of specific tools/libraries -->
+            <div class="text-muted-text">
+                <b>Libraries : </b> Scikit-learn • OpenCV • NumPy • Pandas • Matplotlib • Seaborn • TensorFlow
+            </div>
+            <div class="text-muted-text">
+                <b>Tools : </b>My SOL • Git • VS Code • Google Colab • AWS (basics)• Excel • Power BI.
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Skills -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Professional Skills</h3>
+          <div class="space-y-6">
+            <!-- Communication skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Communication</span><span>90%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:90%"></div></div>
+            </div>
+            <!-- Problem Solving skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Problem Solving</span><span>90%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:90%"></div></div>
+            </div>
+            <!-- Teamwork skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Logical Thinking</span><span>85%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:85%"></div></div>
+            </div>
+            <!-- Leadership skill bar -->
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Leadership</span><span>85%</span></div>
+              <div class="skill-bar-light"><div class="skill-progress-light" style="width:85%"></div></div>
+            </div>
+          </div>
+
+          <!-- Tools grid with icons -->
+          <div class="mt-10 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
+            <div class="flex flex-col items-center p-6 bg-[#003049] rounded-lg card-hover text-light-text"><i class="fab fa-python text-4xl mb-2"></i><span>Python</span></div>
+            <div class="flex flex-col items-center p-6 bg-[#003049] rounded-lg card-hover text-light-text"><i class="fas fa-brain text-4xl mb-2"></i><span>AI/ML</span></div>
+            <div class="flex flex-col items-center p-6 bg-[#003049] rounded-lg card-hover text-light-text"><i class="fab fa-chart-line text-4xl mb-2"></i><span>Data Science</span></div>
+            <div class="flex flex-col items-center p-6 bg-[#003049] rounded-lg card-hover text-light-text"><i class="fas fa-database text-4xl mb-2"></i><span>SQL</span></div>
+            <div class="flex flex-col items-center p-6 bg-[#003049] rounded-lg card-hover text-light-text"><i class="fas fa-code text-4xl mb-2"></i><span>R</span></div>
+            <div class="flex flex-col items-center p-6 bg-[#003049] rounded-lg card-hover text-light-text"><i class="fab fa-aws text-4xl mb-2"></i><span>AWS</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    PROJECTS SECTION
+    This section displays your portfolio projects in a card-based layout.
+  -->
+  <section id="projects" class="py-20 section-dark">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text-light">Projects</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-primary to-primary mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project Card: DVARPAL 2.0 -->
+        <div class="project-card rounded-xl overflow-hidden card-hover text-light-text">
+          <div class="h-48 overflow-hidden">
+            <img src="Images/projects/dvarpal2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/403d39/f2e9e4?text=Project+1';" alt="DVARPAL 2.0" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">DVARPAL 2.0 — Face Recognition</h3>
+            <p class="text-light-text mb-4">Digital Visitors Access Recorder as Portable Application of Library and Laboratory </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">Python</span>
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">OpenCV</span>
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">Deep Learning</span>
+            </div>
+            <div class="flex space-x-3">
+              <a href= "https://www.linkedin.com/posts/tharunkumarsrini_dvarpal-visitormanagement-digitalaccessrecorder-activity-7296468302338371584-frJA?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEczaDgBelgtxT4dtSeQ7aH6Y5auS2WdJyg"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/Tharun-Design" class="text-light-text hover:text-primary"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card: DWLR Anomaly Detection -->
+        <div class="project-card rounded-xl overflow-hidden card-hover text-light-text">
+          <div class="h-48 overflow-hidden">
+            <img src="Images/projects/dwlr.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/403d39/f2e9e4?text=Project+2';" alt="DWLR Anomaly Detection" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">DWLR — Anomaly Detection</h3>
+            <p class="text-light-text mb-4">Digital Water Level Recorder with ML-based anomaly detection and cloud integration.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">Python</span>
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">ML</span>
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">Cloud</span>
+            </div>
+            <div class="flex space-x-3">
+              <a href="#" class="text-light-text hover:text-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/Tharun-Design" class="text-light-text hover:text-primary"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card: DVARPAL 1.0 -->
+        <div class="project-card rounded-xl overflow-hidden card-hover text-light-text">
+          <div class="h-48 overflow-hidden">
+            <img src="Images/projects/dvarpal1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/403d39/f2e9e4?text=Project+3';" alt="DVARPAL 1.0" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold mb-2">DVARPAL 1.0 — Portable Visitor Log</h3>
+            <p class="text-light-text mb-4">Digital Visitors Access Recorder as Portable Application of Library</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">Python</span>
+              <span class="px-3 py-1 bg-accent-dark rounded-full text-sm text-light-text">Excel</span>
+            </div>
+            <div class="flex space-x-3">
+              <a href="#" class="https://www.linkedin.com/posts/tharunkumarsrini_ai-datascience-innovation-activity-7292034594546106369-z2IQ?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEczaDgBelgtxT4dtSeQ7aH6Y5auS2WdJyg"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+              <a href="https://github.com/Tharun-Design/DVARPAL" class="text-light-text hover:text-primary"><i class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Button to view all projects -->
+      <div class="text-center mt-12">
+        <a href="https://github.com/Tharun-Design" class="px-8 py-3 rounded-full btn-secondary font-medium inline-flex items-center">
+          View All Projects <i class="fas fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    CONTACT SECTION
+    This section includes contact information and a simple form.
+  -->
+  <section id="contact" class="py-20 section-light">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Get In <span class="gradient-text-dark">Touch</span></h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-secondary to-accent-dark mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Contact details column -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+          <p class="text-muted-text mb-8">Open to INTERNSHIPS and JOBS in the fields of Data Engineering, Artificial Intelligence and Software Engineering.</p>
+
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="bg-accent-dark p-3 rounded-full mr-4 text-light-text"><i class="fas fa-map-marker-alt text-primary text-xl"></i></div>
+              <div><h4 class="font-bold mb-1">Location</h4><p class="text-muted-text">Namakkal, Tamil Nadu, India</p></div>
+            </div>
+            <div class="flex items-start">
+              <div class="bg-accent-dark p-3 rounded-full mr-4 text-light-text"><i class="fas fa-envelope text-primary text-xl"></i></div>
+              <div><h4 class="font-bold mb-1">Email</h4><p class="text-muted-text">tharunkumarstk764@gmail.com</p></div>
+            </div>
+            <div class="flex items-start">
+              <div class="bg-accent-dark p-3 rounded-full mr-4 text-light-text"><i class="fas fa-phone-alt text-primary text-xl"></i></div>
+              <div><h4 class="font-bold mb-1">Phone</h4><p class="text-muted-text">+91 6380095753</p></div>
+            </div>
+          </div>
+
+          <!-- Social links in the contact section -->
+          <div class="mt-8">
+            <h4 class="font-bold mb-4">Follow Me</h4>
+            <div class="flex space-x-4">
+              <a href="https://github.com/Tharun-Design" class="social-icon w-12 h-12 flex items-center justify-center rounded-full text-[#333333]" aria-label="GitHub">
+                <i class="fab fa-github text-xl"></i>
+              </a>
+              <a href="https://www.linkedin.com/in/tharunkumarsrini/" class="social-icon w-12 h-12 flex items-center justify-center rounded-full text-[#0A66C2]" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in text-xl"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- simple front-end form (hook up to Formspree/EmailJS later) -->
+        <form class="space-y-6">
+          <input type="text" placeholder="Name" class="contact-input-dark p-3 rounded-lg w-full text-secondary" required>
+          <input type="email" placeholder="Email" class="contact-input-dark p-3 rounded-lg w-full text-secondary" required>
+          <input type="text" placeholder="Subject" class="contact-input-dark w-full p-3 rounded-lg text-secondary" required>
+          <textarea rows="6" placeholder="Message" class="contact-input-dark w-full p-3 rounded-lg text-secondary" required></textarea>
+          <button type="submit" class="px-6 py-3 rounded-full btn-primary font-medium">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 
+    FOOTER SECTION
+    This is the bottom section of the page with copyright information.
+  -->
+  <footer class="py-6 text-center text-muted-text bg-primary">
+    <p>© 2025 Tharun Kumar Srinivasan. Made with ❤️ and ☕</p>
+  </footer>
+
+  <!-- 
+    JavaScript for interactive features
+  -->
+  <script>
+    // Get the mobile menu toggle button and the mobile menu element
+    const toggleBtn = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    // Add a click event listener to the toggle button to show/hide the mobile menu
+    toggleBtn?.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // Get all navigation links and sections to handle active link on scroll
+    const links = document.querySelectorAll('.nav-link');
+    const sections = ['home','about','skills','projects','contact'].map(id=>document.getElementById(id));
+    
+    // Add a scroll event listener to the window
+    window.addEventListener('scroll', () => {
+      let cur = ''; // Variable to store the current active section ID
+      
+      // Loop through each section to check if it's in the viewport
+      sections.forEach(sec => {
+        // If the current scroll position is past the top of the section (minus an offset for spacing)
+        if (sec && pageYOffset >= sec.offsetTop - 120) {
+          cur = sec.id; // Set the current active section ID
+        }
+      });
+      
+      // Loop through all navigation links and update the 'active' class
+      links.forEach(l => {
+        l.classList.remove('active'); // Remove 'active' class from all links
+        // If the link's href matches the current section ID, add the 'active' class
+        if (l.getAttribute('href') === '#' + cur) {
+          l.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
